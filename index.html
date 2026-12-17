@@ -2,14 +2,29 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<link href="/favicon.ico" rel="icon" type="image/ico">
-		<link href="/assets/fonts/rubrik/css.css" rel="stylesheet" type="text/css">
-		<link href="/assets/css/style.css" rel="stylesheet" type="text/css">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Hi, I’m Benzi.">
+		<meta name="theme-color" content="#000000">
+		<meta name="color-scheme" content="dark">
 		<title>Benzi</title>
+		<link href="/favicon.ico" rel="icon" sizes="32x32">
+		<link href="/favicon.svg" rel="icon" type="image/svg+xml">
+		<link href="/apple-touch-icon.png" rel="apple-touch-icon">
+		<link href="/assets/fonts/rubrik/Rubrik%20Light-webfont.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="/assets/fonts/rubrik/Rubrik%20Medium-webfont.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+		<link href="/assets/css/style.css" rel="stylesheet">
 	</head>
 	<body>
-		<div id="title">
-			Hi, I&apos;m <b>Benzi</b> <span class="wave">👋</span>
-		</div>
+		<main>
+			<h1>Hi, I’m <b>Benzi</b> <span class="wave">👋</span></h1>
+		</main>
+		<script>
+			// Wave again whenever the greeting is hovered or tapped, once the last wave has finished.
+			const wave = document.querySelector('.wave');
+			document.querySelector('h1').addEventListener('pointerenter', () => {
+				const [animation] = wave.getAnimations();
+				if (animation && animation.playState === 'finished') animation.play();
+			});
+		</script>
 	</body>
 </html>

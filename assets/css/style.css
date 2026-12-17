@@ -1,70 +1,83 @@
-html, body {
-  height: 100%;
-  margin: 0px;
-  padding: 0px;
-  overflow: hidden;
-  background: #000;
-  font-family: rubrik_light;
+/* I <3 Rubrik */
+@font-face {
+	font-family: 'Rubrik';
+	src: url('../fonts/rubrik/Rubrik Light-webfont.woff2') format('woff2'),
+	     url('../fonts/rubrik/Rubrik Light-webfont.woff') format('woff');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
 }
 
-#title {
-	font-size: 3em;
+@font-face {
+	font-family: 'Rubrik';
+	src: url('../fonts/rubrik/Rubrik Medium-webfont.woff2') format('woff2'),
+	     url('../fonts/rubrik/Rubrik Medium-webfont.woff') format('woff');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+html {
+	background: #000;
 	color: #fff;
-	text-align: center;
-	left: 0;
-	line-height: 50px;
-	margin: auto;
-	margin-top: -25px;
-	position: absolute;
-	top: 50%;
-	width: 100%;
+	font-family: 'Rubrik', system-ui, sans-serif;
+	font-weight: 300;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
 
-a, a:visited {
-	text-decoration: none;
-	color: #0a0a0a;
+body {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: grid;
+	place-items: center;
 }
 
-.container {
-	height: 100vh;
+main {
+	padding: 1.5rem;
 	text-align: center;
-	display: flex;
-	align-items: center;
-	flex-direction: column;
-	justify-content: center;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(2rem, 1rem + 5vw, 3rem);
+	font-weight: inherit;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+b {
+	font-weight: 500;
+}
+
+::selection {
+	background: #fff;
+	color: #000;
 }
 
 .wave {
-  animation-name: wave-animation; /* Refers to the name of your @keyframes element below */
-  animation-duration: 3s; /* Change to speed up or slow down */
-  animation-iteration-count: 1; /* Never stop waving :) */
-  transform-origin: 70% 70%; /* Pivot around the bottom-left palm */
-  display: inline-block;
+	display: inline-block;
+	/* Wave once on load. "forwards" keeps the finished animation around so the script can replay it on hover/tap. */
+	animation: wave-animation 1.8s 1 forwards;
+	transform-origin: 70% 70%; /* Pivot around the bottom-left palm */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wave {
+		animation: none;
+	}
 }
 
 @keyframes wave-animation {
-  0% {
-    transform: rotate(0deg);
-  }
-  10% {
-    transform: rotate(14deg);
-  } /* The following five values can be played with to make the waving more or less extreme */
-  20% {
-    transform: rotate(-8deg);
-  }
-  30% {
-    transform: rotate(14deg);
-  }
-  40% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  60% {
-    transform: rotate(0deg);
-  } /* Reset for the last half to pause */
-  100% {
-    transform: rotate(0deg);
-  }
+	0%      { transform: rotate(0deg); }
+	16.667% { transform: rotate(14deg); }
+	33.333% { transform: rotate(-8deg); }
+	50%     { transform: rotate(14deg); }
+	66.667% { transform: rotate(-4deg); }
+	83.333% { transform: rotate(10deg); }
+	100%    { transform: rotate(0deg); }
 }
