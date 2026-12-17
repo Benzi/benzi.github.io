@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GTA VI completion stats</title>
 <meta name="description" content="Stats from a finished Grand Theft Auto VI story run: 72.8% completion in 104 hours, Jason vs Lucia, money earned and spent, crime, wanted levels, deaths and favorites.">
+<meta name="theme-color" content="#1a0b2e">
 <meta property="og:title" content="GTA VI completion stats">
 <meta property="og:description" content="Story finished, with 72.8% of everything done in 104 hours. Jason vs Lucia, money, crime, wanted levels and more.">
 <meta property="og:type" content="website">
@@ -12,41 +13,141 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff4fa,#160b19);--pn:light-dark(#ffffff,#1f1123);--ink:light-dark(#2a0c2c,#fbe9f5);--mut:light-dark(#77506f,#c5a3bf);--band:light-dark(#f6a0d8,#53194c);--rule:light-dark(#f0d2e5,#3a2140);--trk:light-dark(#f8e5f1,#2c1830);--bar:light-dark(#d9a9cb,#6a4064);--acc:light-dark(#c4126a,#ff6fae);--j:light-dark(#1f5fa8,#5b95dc);--l:light-dark(#d2611c,#e0843d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ---- Theme: GTA VI's Vice City colours. Sunset orange, hot pink, violet and ocean teal over a warm sand page by day,
+   night indigo in dark mode. Chart pairs (pink/violet, teal/orange) are checked for colour-blind separation in both modes. */
+:root{color-scheme:light dark;--sun:linear-gradient(90deg,#ffb347,#ff6a3d 28%,#ff3c8e 58%,#8657e8 84%,#14adbd);--pad:max(5vw,16px);
+  --bg:#fdf4ee;--pn:#ffffff;--ink:#1d0f2e;--mut:#6b5a7c;--rule:#eedde2;--trk:#f4e6ea;--bar:#c7a6e3;--acc:#d4166f;--vio:#8657e8;--j:#00899b;--l:#e05a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#130a21;--pn:#1c1030;--ink:#f8eefc;--mut:#bba8cf;--rule:#33224a;--trk:#271a3a;--bar:#634585;--acc:#ff4f9c;--vio:#9b6bff;--j:#14adbd;--l:#ee7035}}
+
+/* ---- Base */
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:50px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0}
+h1,h2{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:600;max-width:30ch}
+h2::before{content:'';display:block;width:56px;height:4px;border-radius:2px;background:var(--sun);margin-bottom:16px}
 h3{font-size:18px;font-weight:600;margin:28px 0 8px}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+p{text-wrap:pretty}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--pn)}
 .sub{color:var(--mut);margin:10px 0 0;max-width:68ch}
-.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+.note{color:var(--mut);font-size:15px;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:0 clamp(24px,4vw,56px)}
+.scroll{overflow-x:auto}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+.sw.j{background:var(--j)}.sw.l{background:var(--l)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Hero: Vice City at dusk, the same in light and dark mode, with a sunset stripe along the bottom */
+.hero{position:relative;color:#fff;background:radial-gradient(70% 90% at var(--gx,88%) 112%,rgba(255,106,61,.5),rgba(255,60,142,.28) 45%,transparent 75%),linear-gradient(165deg,#1a0b2e,#250d3c 55%,#3d1040)}
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:4px;background:var(--sun)}
+.hg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
+.hero .hl{color:#ff7ab0}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.hero .hl{background:linear-gradient(90deg,#ffb347,#ff3c8e);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.hero .lede{margin:14px 0 26px;font-size:17px;max-width:52ch;color:#eadcf7}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:0}
+.keys div{border-top:2px solid rgba(255,255,255,.3);padding-top:8px}
+.keys dt{font-size:14px;color:#d9c6ec}
+.keys dd{margin:0;font:600 clamp(24px,3vw,32px)/1.1 'Barlow Condensed',Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ring{width:100%;max-width:360px;display:block;margin:0 auto}
+.rn{font:700 46px 'Barlow Condensed',Barlow,system-ui,sans-serif;fill:currentColor}
+.rl{font:500 14px Barlow,system-ui,sans-serif;fill:currentColor;opacity:.85}
+@media(max-width:760px){.hero{--gx:50%}.hg{grid-template-columns:minmax(0,1fr)}.hero .lede{margin-bottom:22px}.ring{max-width:200px}.keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}}
+
+/* ---- Section nav: sticks to the top, scrolls sideways on narrow screens */
+.links{position:sticky;top:0;z-index:2;background:var(--pn);border-bottom:1px solid var(--rule);padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.lk{display:flex;gap:22px;max-width:1240px;margin:0 auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none;overscroll-behavior-x:contain}
+.lk::-webkit-scrollbar{display:none}
+.lk a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:13px 0 11px;border-bottom:2px solid transparent}
+.lk a:hover,.lk a:focus-visible{color:var(--acc)}
+.lk a:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+.lk a[aria-current]{color:var(--acc);border-bottom-color:currentColor}
+.lk.fl{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px);mask-image:linear-gradient(to right,transparent,#000 40px)}
+.lk.fr{-webkit-mask-image:linear-gradient(to left,transparent,#000 40px);mask-image:linear-gradient(to left,transparent,#000 40px)}
+.lk.fl.fr{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+
+/* ---- Bars: label | bar | value; on phones the label and value share a line above a full-width bar */
+.bars{margin:0}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) var(--vw,6em);gap:2px 12px;align-items:center;padding:5px 0;font-size:15px;line-height:1.3}
+.trk{height:12px;background:var(--trk);border-radius:0 4px 4px 0;overflow:hidden}
+.plain .trk{background:none}
+.trk i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.trk i.hi{background:var(--acc)}
+.val{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val em{font-style:normal;color:var(--mut);margin-inline-start:.5em}
+.row.dim .lab,.row.dim .val{color:var(--mut)}.row.dim i{opacity:.45}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 clamp(24px,4vw,48px)}
+.mini h4{font-size:16px;font-weight:600;margin:22px 0 4px}
+.mini .row{grid-template-columns:minmax(0,10em) minmax(0,1fr) var(--vw,5em)}
+@media(max-width:600px){
+  .row,.mini .row{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:6px 0}
+  .row .val{grid-column:2;grid-row:1}
+  .row .trk{grid-column:1/-1;grid-row:2;height:8px}
+}
+
+/* ---- Jason vs Lucia: two bars meeting in the middle */
+.vr,.vs-h{display:grid;grid-template-columns:minmax(0,11em) var(--jw,5em) minmax(0,1fr) minmax(0,1fr) var(--jw,5em);gap:2px 10px;align-items:center;padding:5px 0;font-size:15px;line-height:1.3}
+.vs-h{font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.vs-h .jn{grid-column:2/4;text-align:end}.vs-h .ln{grid-column:4/6}
+.jv,.lv{font-variant-numeric:tabular-nums;white-space:nowrap}.jv{text-align:end}
+.jb,.lb{height:12px;display:flex}.jb{justify-content:flex-end}
+.jb i,.lb i{display:block;height:100%}
+.jb i{background:var(--j);border-radius:4px 0 0 4px}.lb i{background:var(--l);border-radius:0 4px 4px 0}
+@media(max-width:600px){
+  .vr,.vs-h{grid-template-columns:var(--jw,5em) minmax(0,1fr) minmax(0,1fr) var(--jw,5em);column-gap:8px}
+  .vr{padding:6px 0}
+  .vr .lab{grid-column:1/-1}
+  .jb,.lb{height:10px}
+  .vs-h span:first-child{display:none}.vs-h .jn{grid-column:1/3}.vs-h .ln{grid-column:3/5}
+}
+
+/* ---- Paired bars (killed vs incapacitated, evaded vs failures) */
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px;margin:0 0 6px}
+.key .sw.a{background:var(--acc)}.key .sw.b{background:var(--vio)}
+.pb .trk i:not(.hi){background:var(--vio)}
+.pr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;font-size:15px;line-height:1.3}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) var(--vw,4em);gap:3px 10px;align-items:center}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}.pb .trk{height:10px}}
+
+/* ---- Big-number figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5em),1fr));gap:18px 16px;margin:0}
+.figs div{border-top:1px solid var(--rule);padding-top:8px}
+.figs b{display:block;font:600 28px/1.1 'Barlow Condensed',Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
+
+/* ---- Favorites: a table, which on phones becomes one category heading over three columns */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:500;color:var(--mut)}
+.vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:16px 24px;margin:0}
+.vis div{border-top:1px solid var(--rule);padding-top:8px}
+.vis dt{color:var(--mut);font-size:14px}.vis dd{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+@media(max-width:600px){
+  .fav,.fav thead,.fav tbody{display:block}
+  .fav tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;border-bottom:1px solid var(--rule)}
+  .fav thead tr{border-bottom:2px solid var(--ink)}
+  .fav th,.fav td{border:0;padding:0}
+  .fav thead th{padding-bottom:8px}
+  .fav thead th:first-child{display:none}
+  .fav tbody th{grid-column:1/-1;padding:12px 0 2px;font-size:14px}
+  .fav tbody td{padding-bottom:12px}
+  .vis{gap:12px 24px}
+}
+
+/* ---- Footer */
+.foot{padding-block:28px max(28px,env(safe-area-inset-bottom,0px));color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
 
-<style>
-.hero{background:var(--band)}
-.hg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
-.hero .lede{margin:14px 0 26px;font-size:17px;max-width:52ch}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:0}
-.keys div{border-top:2px solid currentColor;padding-top:8px}
-.keys dt{font-size:14px;opacity:.85}
-.keys dd{margin:0;font:600 clamp(24px,3vw,32px)/1.1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
-.ring{width:100%;max-width:360px;display:block;margin:0 auto}
-.rn{font:700 46px 'Barlow Condensed',sans-serif;fill:currentColor}
-.rl{font:500 14px Barlow,sans-serif;fill:currentColor;opacity:.85}
-@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}.ring{max-width:260px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
 <header class="band hero">
   <div class="wrap hg">
     <div>
-      <h1>Story finished, with 72.8% of everything done in 104 hours</h1>
+      <h1>Story finished, with <span class="hl">72.8%</span> of everything done in 104 hours</h1>
       <p class="lede">Jason and Lucia's full Grand Theft Auto VI run, taken from 42 in-game stats screens captured on 17 December 2026.</p>
       <dl class="keys">
         <div><dt>Time played</dt><dd>104:56:43</dd></div>
@@ -58,38 +159,22 @@ h3{font-size:18px;font-weight:600;margin:28px 0 8px}
       </dl>
     </div>
     <svg class="ring" viewBox="0 0 220 220" role="img" aria-label="Ring showing 72.8% of 100% completion">
-      <circle cx="110" cy="110" r="90" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="20"/>
-      <circle cx="110" cy="110" r="90" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-dasharray="411.7 565.5" transform="rotate(-90 110 110)"/>
+      <defs><linearGradient id="sunring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".45" stop-color="#ff3c8e"/><stop offset="1" stop-color="#8657e8"/></linearGradient></defs>
+      <circle cx="110" cy="110" r="90" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="20"/>
+      <circle cx="110" cy="110" r="90" fill="none" stroke="url(#sunring)" stroke-width="20" stroke-linecap="round" stroke-dasharray="411.7 565.5" transform="rotate(-90 110 110)"/>
       <text class="rn" x="110" y="114" text-anchor="middle">72.8%</text>
       <text class="rl" x="110" y="140" text-anchor="middle">of 100% completion</text>
     </svg>
   </div>
 </header>
 
-<style>
-.links{display:flex;gap:4px 22px;padding:4px max(5vw,16px);background:var(--pn);border-bottom:1px solid var(--rule);white-space:nowrap}
-.links a{color:var(--ink);text-decoration:none;font-weight:500;padding:12px 0;display:inline-block}
-.links a:hover,.links a:focus-visible{color:var(--acc)}
-@media(min-width:900px){.links{position:sticky;top:0;z-index:2}}
-</style>
-<nav class="links scroll" aria-label="Sections">
-  <a href="#completion">Completion</a><a href="#jason-vs-lucia">Jason vs Lucia</a><a href="#partner-life">Partner life</a><a href="#money">Money</a><a href="#crime">Crime &amp; combat</a><a href="#wanted">Wanted &amp; heat</a><a href="#deaths">Deaths &amp; losses</a><a href="#favorites">Favorites</a>
+<nav class="links" aria-label="Sections">
+  <div class="lk">
+    <a href="#completion">Completion</a><a href="#jason-vs-lucia">Jason vs Lucia</a><a href="#partner-life">Partner life</a><a href="#money">Money</a><a href="#crime">Crime &amp; combat</a><a href="#wanted">Wanted &amp; heat</a><a href="#deaths">Deaths &amp; losses</a><a href="#favorites">Favorites</a>
+  </div>
 </nav>
 
-<style>
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:0 clamp(24px,4vw,56px)}
-.bars{margin:0}
-.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) var(--vw,6em);gap:2px 12px;align-items:center;padding:5px 0;font-size:15px;line-height:1.3}
-.trk{height:12px;background:var(--trk);border-radius:0 4px 4px 0;overflow:hidden}
-.plain .trk{background:none}
-.trk i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
-.trk i.hi{background:var(--acc)}
-.val{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
-.val em{font-style:normal;color:var(--mut);margin-inline-start:.5em}
-.row.dim .lab,.row.dim .val{color:var(--mut)}.row.dim i{opacity:.45}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) var(--vw,6em)}.row .lab{grid-column:1/-1}}
-</style>
+<main>
 <section class="band" id="completion">
   <div class="wrap">
     <h2>The story is done; side activities hold the remaining 27%</h2>
@@ -106,18 +191,6 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
   </div>
 </section>
 
-<style>
-.vr,.vs-h{display:grid;grid-template-columns:minmax(0,11em) var(--jw,5em) minmax(0,1fr) minmax(0,1fr) var(--jw,5em);gap:2px 10px;align-items:center;padding:5px 0;font-size:15px;line-height:1.3}
-.vs-h{font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
-.vs-h .jn{grid-column:2/4;text-align:end}.vs-h .ln{grid-column:4/6}
-.jv,.lv{font-variant-numeric:tabular-nums;white-space:nowrap}.jv{text-align:end}
-.jb,.lb{height:12px;display:flex}.jb{justify-content:flex-end}
-.jb i,.lb i{display:block;height:100%}
-.jb i{background:var(--j);border-radius:4px 0 0 4px}.lb i{background:var(--l);border-radius:0 4px 4px 0}
-.sw.j{background:var(--j)}.sw.l{background:var(--l)}
-.note{color:var(--mut);font-size:15px;margin:10px 0 0}
-@media(max-width:600px){.vr,.vs-h{grid-template-columns:var(--jw,5em) minmax(0,1fr) minmax(0,1fr) var(--jw,5em)}.vr .lab{grid-column:1/-1}.vs-h span:first-child{display:none}.vs-h .jn{grid-column:1/3}.vs-h .ln{grid-column:3/5}}
-</style>
 <section class="band alt" id="jason-vs-lucia">
   <div class="wrap">
     <h2>Lucia earned and invested more; Jason stole more and shot straighter</h2>
@@ -136,12 +209,6 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
   </div>
 </section>
 
-<style>
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5em),1fr));gap:18px 20px;margin:0}
-.figs div{border-top:1px solid var(--rule);padding-top:8px}
-.figs b{display:block;font:600 28px/1.1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
-.figs span{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
-</style>
 <section class="band" id="partner-life">
   <div class="wrap">
     <h2>32 hours side by side and over 1,000 miles by road</h2>
@@ -158,12 +225,6 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
   </div>
 </section>
 
-<style>
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 clamp(24px,4vw,48px)}
-.mini h4{font-size:16px;font-weight:600;margin:22px 0 4px}
-.mini .row{grid-template-columns:minmax(0,10em) minmax(0,1fr) var(--vw,5em)}
-@media(max-width:600px){.mini .row{grid-template-columns:minmax(0,1fr) var(--vw,5em)}}
-</style>
 <section class="band alt" id="money">
   <div class="wrap">
     <h2>Task rewards and marked bills brought in nearly half the money</h2>
@@ -181,13 +242,6 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
   </div>
 </section>
 
-<style>
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px;margin:0 0 6px}
-.key .sw.a{background:var(--acc)}.key .sw.b{background:var(--bar)}
-.pr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;font-size:15px;line-height:1.3}
-.pb{display:grid;grid-template-columns:minmax(0,1fr) var(--vw,4em);gap:3px 10px;align-items:center}
-@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="crime">
   <div class="wrap">
     <h2>Cars and hotwiring led the thefts; knockouts beat kills more than two to one</h2>
@@ -232,6 +286,7 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
     <div class="cols">
       <div>
         <h3>Deaths by cause</h3><div id="d-cause"></div>
+        <p class="note">The causes the game lists add up to 25 of the 26 deaths.</p>
         <h3>Busted &amp; wasted</h3><div id="d-figs"></div>
       </div>
       <div><h3>Money lost</h3><div id="d-loss"></div></div>
@@ -239,32 +294,24 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
   </div>
 </section>
 
-<style>
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-thead th{font-weight:600;border-bottom:2px solid var(--ink)}
-tbody th{font-weight:500;color:var(--mut)}
-.vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:16px 24px;margin:0}
-.vis dt{color:var(--mut);font-size:14px}.vis dd{margin:0;font-size:18px;font-weight:600;line-height:1.3}
-</style>
 <section class="band alt" id="favorites">
   <div class="wrap">
     <h2>The Pegassi Toros was everyone's favorite ride</h2>
     <p class="sub">VCRR was the most-played radio station; that stat appears only on the overall screen.</p>
     <h3>Favorites by character</h3>
     <div class="scroll">
-      <table>
-        <thead><tr><th>Category</th><th>Overall</th><th><i class="sw j"></i>Jason</th><th><i class="sw l"></i>Lucia</th></tr></thead>
+      <table class="fav">
+        <thead><tr><th scope="col">Category</th><th scope="col">Overall</th><th scope="col"><i class="sw j"></i>Jason</th><th scope="col"><i class="sw l"></i>Lucia</th></tr></thead>
         <tbody>
-          <tr><th>Weapon</th><td>Zhang Wu Type 9</td><td>Girardi ES9</td><td>Zhang Wu Type 9</td></tr>
-          <tr><th>Overall vehicle</th><td>Pegassi Toros</td><td>Pegassi Toros</td><td>Pegassi Toros</td></tr>
-          <tr><th>Land vehicle</th><td>Pegassi Toros</td><td>Pegassi Toros</td><td>Pegassi Toros</td></tr>
-          <tr><th>Watercraft</th><td>Seashark Hydroblast</td><td>Airgator Airboat 09</td><td>Seashark Hydroblast</td></tr>
-          <tr><th>Aircraft</th><td>Mammoth Dodo</td><td>Mammoth Dodo</td><td>Lapwing Mallard</td></tr>
-          <tr><th>Exercise</th><td>Cycling program</td><td>Squat</td><td>Cycling program</td></tr>
-          <tr><th>Food</th><td>Prairie sandwich</td><td>Apple</td><td>Prairie sandwich</td></tr>
-          <tr><th>Drink</th><td>Protein shake</td><td>Protein shake</td><td>Protein shake</td></tr>
-          <tr><th>Alcoholic drink</th><td>Pindayho beer</td><td>Pindayho beer</td><td>None recorded</td></tr>
+          <tr><th scope="row">Weapon</th><td>Zhang Wu Type 9</td><td>Girardi ES9</td><td>Zhang Wu Type 9</td></tr>
+          <tr><th scope="row">Overall vehicle</th><td>Pegassi Toros</td><td>Pegassi Toros</td><td>Pegassi Toros</td></tr>
+          <tr><th scope="row">Land vehicle</th><td>Pegassi Toros</td><td>Pegassi Toros</td><td>Pegassi Toros</td></tr>
+          <tr><th scope="row">Watercraft</th><td>Seashark Hydroblast</td><td>Airgator Airboat 09</td><td>Seashark Hydroblast</td></tr>
+          <tr><th scope="row">Aircraft</th><td>Mammoth Dodo</td><td>Mammoth Dodo</td><td>Lapwing Mallard</td></tr>
+          <tr><th scope="row">Exercise</th><td>Cycling program</td><td>Squat</td><td>Cycling program</td></tr>
+          <tr><th scope="row">Food</th><td>Prairie sandwich</td><td>Apple</td><td>Prairie sandwich</td></tr>
+          <tr><th scope="row">Drink</th><td>Protein shake</td><td>Protein shake</td><td>Protein shake</td></tr>
+          <tr><th scope="row">Alcoholic drink</th><td>Pindayho beer</td><td>Pindayho beer</td><td>None recorded</td></tr>
         </tbody>
       </table>
     </div>
@@ -280,8 +327,9 @@ tbody th{font-weight:500;color:var(--mut)}
     </dl>
   </div>
 </section>
+</main>
 
-<footer class="band" style="padding-block:28px;color:var(--mut);font-size:14px">
+<footer class="band foot">
   <div class="wrap">Figures transcribed from 42 in-game stats screenshots (General, Jason and Lucia tabs) captured 17 December 2026. Percentages and "Not itemized" are worked out from those figures. Times are hours:minutes:seconds.</div>
 </footer>
 
@@ -437,6 +485,36 @@ $('w-heat').innerHTML = figs([['Unknown suspect status regained', 314], ['Masks 
 $('d-cause').innerHTML = cnt([['Combat', 19], ['Explosion', 3], ['Fire', 2], ['Falling', 1], ['Traffic', 0], ['Drowning', 0]], true);
 $('d-figs').innerHTML = figs([['Total deaths', 26], ['Longest fall survived', '70 ft'], ['Shocked by cops', 2], ['Vehicles impounded', 19], ['Owned vehicles destroyed', 5]]);
 $('d-loss').innerHTML = cash([['Lost on death', 39114], ['Total pocket cash lost', 34916], ['Total BuckMe funds lost', 7014], ['Lost on arrest', 2816]], true);
+
+// ---- Section nav: underline the section in view, keep its link on screen, fade edges that hide more links
+const lk = document.querySelector('.lk'), links = [...lk.querySelectorAll('a')], secs = links.map(a => document.querySelector(a.hash));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const edges = () => {
+  const end = lk.scrollWidth - lk.clientWidth;
+  lk.classList.toggle('fl', lk.scrollLeft > 2);
+  lk.classList.toggle('fr', lk.scrollLeft < end - 2);
+};
+let cur = null, queued = false;
+const spy = () => {
+  queued = false;
+  const line = lk.getBoundingClientRect().bottom + innerHeight * 0.2;
+  let a = null;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) a = links[i]; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) a = links[links.length - 1];
+  if (a === cur) return;
+  if (cur) cur.removeAttribute('aria-current');
+  cur = a;
+  if (!a) return;
+  a.setAttribute('aria-current', 'location');
+  const x = a.getBoundingClientRect().left - lk.getBoundingClientRect().left + lk.scrollLeft;
+  lk.scrollTo({left: x - (lk.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth'});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(spy); } };
+addEventListener('scroll', queue, {passive: true});
+addEventListener('resize', () => { edges(); queue(); });
+lk.addEventListener('scroll', edges, {passive: true});
+edges();
+spy();
 }
 </script>
 </body>
