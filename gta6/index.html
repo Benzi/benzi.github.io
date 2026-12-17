@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI completion stats</title>
+<meta name="description" content="Stats from a finished Grand Theft Auto VI story run: 72.8% completion in 104 hours, Jason vs Lucia, money earned and spent, crime, wanted levels, deaths and favorites.">
+<meta property="og:title" content="GTA VI completion stats">
+<meta property="og:description" content="Story finished, with 72.8% of everything done in 104 hours. Jason vs Lucia, money, crime, wanted levels and more.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4fa,#160b19);--pn:light-dark(#ffffff,#1f1123);--ink:light-dark(#2a0c2c,#fbe9f5);--mut:light-dark(#77506f,#c5a3bf);--band:light-dark(#f6a0d8,#53194c);--rule:light-dark(#f0d2e5,#3a2140);--trk:light-dark(#f8e5f1,#2c1830);--bar:light-dark(#d9a9cb,#6a4064);--acc:light-dark(#c4126a,#ff6fae);--j:light-dark(#1f5fa8,#5b95dc);--l:light-dark(#d2611c,#e0843d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0}
+h3{font-size:18px;font-weight:600;margin:28px 0 8px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pn)}
+.sub{color:var(--mut);margin:10px 0 0;max-width:68ch}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band)}
+.hg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+.hero .lede{margin:14px 0 26px;font-size:17px;max-width:52ch}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:0}
+.keys div{border-top:2px solid currentColor;padding-top:8px}
+.keys dt{font-size:14px;opacity:.85}
+.keys dd{margin:0;font:600 clamp(24px,3vw,32px)/1.1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.ring{width:100%;max-width:360px;display:block;margin:0 auto}
+.rn{font:700 46px 'Barlow Condensed',sans-serif;fill:currentColor}
+.rl{font:500 14px Barlow,sans-serif;fill:currentColor;opacity:.85}
+@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}.ring{max-width:260px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero">
+  <div class="wrap hg">
+    <div>
+      <h1>Story finished, with 72.8% of everything done in 104 hours</h1>
+      <p class="lede">Jason and Lucia's full Grand Theft Auto VI run, taken from 42 in-game stats screens captured on 17 December 2026.</p>
+      <dl class="keys">
+        <div><dt>Time played</dt><dd>104:56:43</dd></div>
+        <div><dt>Money earned</dt><dd>$3,172,002</dd></div>
+        <div><dt>Money spent</dt><dd>$827,199</dd></div>
+        <div><dt>Times wanted</dt><dd>255</dd></div>
+        <div><dt>Deaths</dt><dd>26</dd></div>
+        <div><dt>Shots fired</dt><dd>16,178</dd></div>
+      </dl>
+    </div>
+    <svg class="ring" viewBox="0 0 220 220" role="img" aria-label="Ring showing 72.8% of 100% completion">
+      <circle cx="110" cy="110" r="90" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="20"/>
+      <circle cx="110" cy="110" r="90" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-dasharray="411.7 565.5" transform="rotate(-90 110 110)"/>
+      <text class="rn" x="110" y="114" text-anchor="middle">72.8%</text>
+      <text class="rl" x="110" y="140" text-anchor="middle">of 100% completion</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+.links{display:flex;gap:4px 22px;padding:4px max(5vw,16px);background:var(--pn);border-bottom:1px solid var(--rule);white-space:nowrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;padding:12px 0;display:inline-block}
+.links a:hover,.links a:focus-visible{color:var(--acc)}
+@media(min-width:900px){.links{position:sticky;top:0;z-index:2}}
+</style>
+<nav class="links scroll" aria-label="Sections">
+  <a href="#completion">Completion</a><a href="#jason-vs-lucia">Jason vs Lucia</a><a href="#partner-life">Partner life</a><a href="#money">Money</a><a href="#crime">Crime &amp; combat</a><a href="#wanted">Wanted &amp; heat</a><a href="#deaths">Deaths &amp; losses</a><a href="#favorites">Favorites</a>
+</nav>
+
+<style>
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;max-width:30ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:0 clamp(24px,4vw,56px)}
+.bars{margin:0}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) var(--vw,6em);gap:2px 12px;align-items:center;padding:5px 0;font-size:15px;line-height:1.3}
+.trk{height:12px;background:var(--trk);border-radius:0 4px 4px 0;overflow:hidden}
+.plain .trk{background:none}
+.trk i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.trk i.hi{background:var(--acc)}
+.val{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val em{font-style:normal;color:var(--mut);margin-inline-start:.5em}
+.row.dim .lab,.row.dim .val{color:var(--mut)}.row.dim i{opacity:.45}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) var(--vw,6em)}.row .lab{grid-column:1/-1}}
+</style>
+<section class="band" id="completion">
+  <div class="wrap">
+    <h2>The story is done; side activities hold the remaining 27%</h2>
+    <p class="sub">Every story mission and all 100 optional tasks are complete. Bars show progress toward each 100% completion item; finished items are in pink.</p>
+    <div class="cols">
+      <div>
+        <h3>Story &amp; tasks</h3><div id="c-story"></div>
+        <h3>Discovery</h3><div id="c-disc"></div>
+      </div>
+      <div>
+        <h3>Exploration &amp; activities</h3><div id="c-expl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vr,.vs-h{display:grid;grid-template-columns:minmax(0,11em) var(--jw,5em) minmax(0,1fr) minmax(0,1fr) var(--jw,5em);gap:2px 10px;align-items:center;padding:5px 0;font-size:15px;line-height:1.3}
+.vs-h{font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.vs-h .jn{grid-column:2/4;text-align:end}.vs-h .ln{grid-column:4/6}
+.jv,.lv{font-variant-numeric:tabular-nums;white-space:nowrap}.jv{text-align:end}
+.jb,.lb{height:12px;display:flex}.jb{justify-content:flex-end}
+.jb i,.lb i{display:block;height:100%}
+.jb i{background:var(--j);border-radius:4px 0 0 4px}.lb i{background:var(--l);border-radius:0 4px 4px 0}
+.sw.j{background:var(--j)}.sw.l{background:var(--l)}
+.note{color:var(--mut);font-size:15px;margin:10px 0 0}
+@media(max-width:600px){.vr,.vs-h{grid-template-columns:var(--jw,5em) minmax(0,1fr) minmax(0,1fr) var(--jw,5em)}.vr .lab{grid-column:1/-1}.vs-h span:first-child{display:none}.vs-h .jn{grid-column:1/3}.vs-h .ln{grid-column:3/5}}
+</style>
+<section class="band alt" id="jason-vs-lucia">
+  <div class="wrap">
+    <h2>Lucia earned and invested more; Jason stole more and shot straighter</h2>
+    <p class="sub">Each row compares the two characters on the same stat, with the larger value drawn full length.</p>
+    <div class="cols">
+      <div>
+        <h3>Time &amp; money</h3><div id="v-money"></div>
+        <h3>Wellbeing</h3><div id="v-well"></div>
+        <p class="note">Most common health state: Healthy for both.</p>
+      </div>
+      <div>
+        <h3>Crime</h3><div id="v-crime"></div>
+        <h3>Wanted</h3><div id="v-wanted"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5em),1fr));gap:18px 20px;margin:0}
+.figs div{border-top:1px solid var(--rule);padding-top:8px}
+.figs b{display:block;font:600 28px/1.1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.figs span{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
+</style>
+<section class="band" id="partner-life">
+  <div class="wrap">
+    <h2>32 hours side by side and over 1,000 miles by road</h2>
+    <p class="sub">Shared stats for Jason and Lucia across the whole run.</p>
+    <h3>Partner progress</h3><div id="p-partner"></div>
+    <div class="cols">
+      <div><h3>Distance traveled</h3><div id="p-dist"></div></div>
+      <div><h3>Wellbeing</h3><div id="p-well"></div></div>
+    </div>
+    <div class="cols">
+      <div><h3>Vehicles</h3><div id="p-veh"></div></div>
+      <div><h3>Drugs, food &amp; ammo</h3><div id="p-food"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 clamp(24px,4vw,48px)}
+.mini h4{font-size:16px;font-weight:600;margin:22px 0 4px}
+.mini .row{grid-template-columns:minmax(0,10em) minmax(0,1fr) var(--vw,5em)}
+@media(max-width:600px){.mini .row{grid-template-columns:minmax(0,1fr) var(--vw,5em)}}
+</style>
+<section class="band alt" id="money">
+  <div class="wrap">
+    <h2>Task rewards and marked bills brought in nearly half the money</h2>
+    <p class="sub">Share of each total beside every bar. Biggest items in pink.</p>
+    <div class="cols">
+      <div><h3>Where the $3,172,002 came from</h3><div id="m-earn"></div></div>
+      <div>
+        <h3>Where the $827,199 went</h3><div id="m-spend"></div>
+        <h3>Savings &amp; robberies</h3><div id="m-figs"></div>
+      </div>
+    </div>
+    <h3>Spending line items</h3>
+    <div class="mini" id="m-items"></div>
+    <p class="note">Two in-game quirks: garages ($41,400) are listed under Vehicles but aren't counted in its total, and the Services items add up to $44,686 of the $47,616 shown. "Not itemized" is the in-game total earned minus the listed sources.</p>
+  </div>
+</section>
+
+<style>
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px;margin:0 0 6px}
+.key .sw.a{background:var(--acc)}.key .sw.b{background:var(--bar)}
+.pr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;font-size:15px;line-height:1.3}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) var(--vw,4em);gap:3px 10px;align-items:center}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="crime">
+  <div class="wrap">
+    <h2>Cars and hotwiring led the thefts; knockouts beat kills more than two to one</h2>
+    <div class="cols">
+      <div>
+        <h3>Vehicles stolen by type</h3><div id="k-type"></div>
+        <h3>Vehicles stolen by method</h3><div id="k-method"></div>
+      </div>
+      <div>
+        <h3>Killed vs incapacitated</h3>
+        <p class="key"><span><i class="sw a"></i>Killed</span><span><i class="sw b"></i>Incapacitated</span></p>
+        <div id="k-pair"></div>
+      </div>
+    </div>
+    <h3>Other combat stats</h3><div id="k-figs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="wanted">
+  <div class="wrap">
+    <h2>Wanted levels were usually shaken off: 4 arrests and 11 deaths while wanted</h2>
+    <p class="sub">A 6-star wanted level was never reached: 00:00:00 spent at 6 stars and no 6-star failures.</p>
+    <div class="cols">
+      <div>
+        <h3>Wanted levels by star</h3>
+        <p class="key"><span><i class="sw a"></i>Evaded</span><span><i class="sw b"></i>Failures</span></p>
+        <div id="w-pair"></div>
+        <h3>How wanted levels were evaded</h3><div id="w-how"></div>
+      </div>
+      <div>
+        <h3>Wanted</h3><div id="w-figs"></div>
+        <h3>Heat</h3><div id="w-heat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="deaths">
+  <div class="wrap">
+    <h2>Most deaths came in combat; none from traffic or drowning</h2>
+    <p class="sub">No stash bags were impounded, lost or recovered, so stash bag losses stayed at $0.</p>
+    <div class="cols">
+      <div>
+        <h3>Deaths by cause</h3><div id="d-cause"></div>
+        <h3>Busted &amp; wasted</h3><div id="d-figs"></div>
+      </div>
+      <div><h3>Money lost</h3><div id="d-loss"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:500;color:var(--mut)}
+.vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:16px 24px;margin:0}
+.vis dt{color:var(--mut);font-size:14px}.vis dd{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+</style>
+<section class="band alt" id="favorites">
+  <div class="wrap">
+    <h2>The Pegassi Toros was everyone's favorite ride</h2>
+    <p class="sub">VCRR was the most-played radio station; that stat appears only on the overall screen.</p>
+    <h3>Favorites by character</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Category</th><th>Overall</th><th><i class="sw j"></i>Jason</th><th><i class="sw l"></i>Lucia</th></tr></thead>
+        <tbody>
+          <tr><th>Weapon</th><td>Zhang Wu Type 9</td><td>Girardi ES9</td><td>Zhang Wu Type 9</td></tr>
+          <tr><th>Overall vehicle</th><td>Pegassi Toros</td><td>Pegassi Toros</td><td>Pegassi Toros</td></tr>
+          <tr><th>Land vehicle</th><td>Pegassi Toros</td><td>Pegassi Toros</td><td>Pegassi Toros</td></tr>
+          <tr><th>Watercraft</th><td>Seashark Hydroblast</td><td>Airgator Airboat 09</td><td>Seashark Hydroblast</td></tr>
+          <tr><th>Aircraft</th><td>Mammoth Dodo</td><td>Mammoth Dodo</td><td>Lapwing Mallard</td></tr>
+          <tr><th>Exercise</th><td>Cycling program</td><td>Squat</td><td>Cycling program</td></tr>
+          <tr><th>Food</th><td>Prairie sandwich</td><td>Apple</td><td>Prairie sandwich</td></tr>
+          <tr><th>Drink</th><td>Protein shake</td><td>Protein shake</td><td>Protein shake</td></tr>
+          <tr><th>Alcoholic drink</th><td>Pindayho beer</td><td>Pindayho beer</td><td>None recorded</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Most visited locations</h3>
+    <dl class="vis">
+      <div><dt>Ammu-Nation</dt><dd>Martez Empeños</dd></div>
+      <div><dt>Mod shop</dt><dd>Euroform Automotive</dd></div>
+      <div><dt>Clothing store</dt><dd>Dr Froogal</dd></div>
+      <div><dt>Hairstylist</dt><dd>Pearl House Hair Salon</dd></div>
+      <div><dt>Tattoo parlor</dt><dd>Layin' Ink</dd></div>
+      <div><dt>Fast food, cafes &amp; takeout</dt><dd>Burger Shot - Ocean Beach</dd></div>
+      <div><dt>Bar</dt><dd>Y Hotel Indoor Bar</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px;color:var(--mut);font-size:14px">
+  <div class="wrap">Figures transcribed from 42 in-game stats screenshots (General, Jason and Lucia tabs) captured 17 December 2026. Percentages and "Not itemized" are worked out from those figures. Times are hours:minutes:seconds.</div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = v => v.toLocaleString('en-US');
+const usd = v => '$' + n(v);
+const sec = t => { const [h, m, s] = t.split(':').map(Number); return h * 3600 + m * 60 + s; };
+const share = (v, t) => { const p = v / t * 100; return p >= 1 ? Math.round(p) + '%' : '<1%'; };
+
+// plain bars: rows {k, v, t, pc?, hi?, dim?}
+const bars = rows => {
+  const max = Math.max(...rows.map(r => r.v)) || 1;
+  const vw = Math.max(...rows.map(r => (r.t + (r.pc ? '  ' + r.pc : '')).length)) + 1;
+  return `<div class="bars plain" style="--vw:${vw}ch">${rows.map(r => `<div class="row${r.dim ? ' dim' : ''}" title="${esc(r.k)}: ${esc(r.t)}"><span class="lab">${esc(r.k)}</span><span class="trk"><i class="${r.hi ? 'hi' : ''}" style="width:${r.v ? Math.max(r.v / max * 100, 0.8) : 0}%"></i></span><span class="val">${esc(r.t)}${r.pc ? `<em>${esc(r.pc)}</em>` : ''}</span></div>`).join('')}</div>`;
+};
+const cnt = (list, hiFirst) => bars(list.map(([k, v, t], i) => ({k, v, t: t || n(v), hi: hiFirst && i === 0})));
+const cash = (list, hiFirst) => bars(list.map(([k, v], i) => ({k, v, t: usd(v), hi: hiFirst && i === 0})));
+
+// progress rows: [label, done, total, isMoney, customText]
+const kusd = v => '$' + n(v / 1000) + 'K';
+const progText = ([k, d, t, money, txt]) => txt || (money ? kusd(d) + ' / ' + kusd(t) : n(d) + ' / ' + n(t));
+const prog = rows => `<div class="bars" style="--vw:${Math.max(...rows.map(r => progText(r).length + (r[4] ? 0 : 6))) + 1}ch">${rows.map(([k, d, t, money, txt]) => {
+  const p = d / t * 100, shown = progText([k, d, t, money, txt]);
+  return `<div class="row" title="${esc(k)}: ${esc(shown)}"><span class="lab">${esc(k)}</span><span class="trk"><i class="${p >= 100 ? 'hi' : ''}" style="width:${p}%"></i></span><span class="val">${esc(shown)}${txt ? '' : `<em>${Math.round(p)}%</em>`}</span></div>`;
+}).join('')}</div>`;
+
+// Jason vs Lucia rows: [label, jason, lucia, format]
+const vsFmt = (v, f) => f === 'usd' ? usd(v) : f === 'time' ? v : f === 'pct' ? v + '%' : n(v);
+const vs = rows => `<div class="vs" style="--jw:${Math.max(...rows.flatMap(([, j, l, f]) => [vsFmt(j, f).length, vsFmt(l, f).length])) + 1}ch"><div class="vs-h"><span></span><span class="jn"><i class="sw j"></i>Jason</span><span class="ln"><i class="sw l"></i>Lucia</span></div>${rows.map(([k, j, l, f]) => {
+  const jv = f === 'time' ? sec(j) : j, lv = f === 'time' ? sec(l) : l, m = Math.max(jv, lv) || 1;
+  const fm = v => vsFmt(v, f);
+  return `<div class="vr" title="${esc(k)}: Jason ${esc(fm(j))}, Lucia ${esc(fm(l))}"><span class="lab">${esc(k)}</span><span class="jv">${esc(fm(j))}</span><span class="jb"><i style="width:${jv / m * 100}%"></i></span><span class="lb"><i style="width:${lv / m * 100}%"></i></span><span class="lv">${esc(fm(l))}</span></div>`;
+}).join('')}</div>`;
+
+// paired bars on one shared scale: [label, a, b]
+const pair = (rows, an, bn) => {
+  const max = Math.max(...rows.flatMap(r => [r[1], r[2]])) || 1;
+  const vw = Math.max(...rows.flatMap(r => [n(r[1]).length, n(r[2]).length])) + 1;
+  return `<div style="--vw:${vw}ch">` + rows.map(([k, a, b]) => `<div class="pr"><span class="lab">${esc(k)}</span><div class="pb"><span class="trk" style="background:none" title="${esc(k)}, ${an}: ${n(a)}"><i class="hi" style="width:${a / max * 100}%"></i></span><span class="val">${n(a)}</span><span class="trk" style="background:none" title="${esc(k)}, ${bn}: ${n(b)}"><i style="width:${b / max * 100}%"></i></span><span class="val">${n(b)}</span></div></div>`).join('') + '</div>';
+};
+
+const figs = list => `<div class="figs">${list.map(([k, t]) => `<div><b>${esc(typeof t === 'number' ? n(t) : t)}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
+
+// ---- Completion
+$('c-story').innerHTML = prog([
+  ['Story completion', 100, 100, 0, '100.0%'], ['Optional tasks completed', 100, 100],
+  ['Narcotics fenced', 100000, 100000, 1], ['Jewelry fenced', 100000, 100000, 1],
+  ['Marked bills fenced', 250000, 250000, 1], ['Vehicles fenced', 200000, 200000, 1],
+  ['Payday loan jobs fully completed', 5, 7], ['Bank jobs fully completed', 7, 22],
+  ["Smash 'n' grabs fully completed", 11, 34], ['Vaults hit', 2, 8],
+  ['Gang operations cleared', 8, 39], ['Stick ups fully completed', 7, 50]
+]);
+$('c-disc').innerHTML = prog([['Standard issue weapons', 50, 50], ['Base model vehicles', 196, 200], ['Animals', 41, 100]]);
+$('c-expl').innerHTML = prog([
+  ['Meditation spots completed', 8, 15], ['Magazines, books & comics found', 15, 30], ['Video games played', 2, 4],
+  ['Challenges completed', 21, 70], ["Bret's target decks", 2, 15], ['Discovered styles', 7, 70],
+  ['Unique races won', 3, 30], ['WAiNK locations scanned', 3, 100], ['Underwater discoveries found', 1, 33],
+  ['Drone time trials completed', 1, 42], ['Stunts completed', 7, 300], ['Cocaine flamingos destroyed', 1, 100],
+  ['Kenton sets completed', 0, 5], ['Collectible card sets found', 0, 15], ['Unique playlists completed', 0, 2],
+  ['Race challenge gold medals', 0, 10], ['Shooting range gold medals', 0, 42], ['Pool opponents defeated', 0, 5],
+  ['Mini golf locations played', 0, 2], ['Basketball hoops', 0, 90]
+]);
+
+// ---- Jason vs Lucia
+$('v-money').innerHTML = vs([
+  ['Time played', '51:47:30', '53:09:13', 'time'], ['Money earned', 1297629, 1874373, 'usd'],
+  ['BuckMe earned', 973542, 1755447, 'usd'], ['Investments made', 594700, 1040000, 'usd'],
+  ['Money spent', 440589, 386610, 'usd'], ['Vehicles fenced', 282755, 342455, 'usd'],
+  ['Marked bills fenced', 206510, 523460, 'usd'], ['Jewelry fenced', 149080, 85350, 'usd'],
+  ['Narcotics fenced', 106350, 35680, 'usd'], ['Stash bag value lost', 0, 0, 'usd']
+]);
+$('v-well').innerHTML = vs([
+  ['Stats buffed', 550, 787], ['Stats overpowered', 73, 40], ['Zombix taken', 46, 29],
+  ['Gym exercises completed', 17, 86], ['Strength leveled up', 5, 6], ['Cardio leveled up', 7, 5],
+  ['Focus leveled up', 2, 2], ['Times weight gained', 2, 7], ['Times weight lost', 2, 5], ['Solo meditations', 4, 3]
+]);
+$('v-crime').innerHTML = vs([
+  ['Crimes reported', 552, 579], ['Vehicles stolen', 156, 132], ['Robberies committed', 21, 30],
+  ['Clean robberies', 2, 2], ['Civilians killed', 24, 19], ['Civilians incapacitated', 92, 74],
+  ['Law enforcement killed', 43, 103], ['Law enforcement incapacitated', 209, 180], ['Animals killed', 82, 57],
+  ['Time in combat', '05:11:19', '03:58:37', 'time'], ['Total accuracy', 37, 29, 'pct'], ['Stealth takedowns', 29, 14]
+]);
+$('v-wanted').innerHTML = vs([
+  ['Times wanted', 136, 119], ['Total wanted stars', 318, 278], ['1-star levels evaded', 28, 34],
+  ['2-star levels evaded', 63, 50], ['3-star levels evaded', 28, 25], ['4-star levels evaded', 9, 18],
+  ['5-star levels evaded', 4, 4], ['Longest wanted duration', '00:23:16', '00:46:02', 'time']
+]);
+
+// ---- Partner life
+$('p-partner').innerHTML = figs([
+  ['Time played together', '32:20:56'], ['Time holding hands', '01:18:16'], ['Robberies together', 28],
+  ['Gang operations hit together', 12], ['Garages owned', 12], ['Standout vehicles found', '23 / 281'],
+  ['Unique weapon variants found', '17 / 130'], ['Gym memberships purchased', '3 / 8'],
+  ['Shops discovered', 699], ['Mod shops found', 14]
+]);
+$('p-dist').innerHTML = bars([
+  ['By land vehicle', 1040.47], ['By running', 73.66], ['By aircraft', 68.30], ['By walking', 37.31],
+  ['By watercraft', 35.24], ['By swimming', 1.50], ['By parachute', 1.05]
+].map(([k, v], i) => ({k, v, t: v.toLocaleString('en-US', {minimumFractionDigits: 2}) + ' mi', hi: i === 0}))
+  .concat([{k: 'Underwater', v: 5079 / 5280, t: '5,079 ft'}]));
+$('p-well').innerHTML = figs([
+  ['Stamina buffs', 490], ['Focus buffs', 425], ['Health buffs', 422], ['Gym exercises completed', 103],
+  ['Stamina overpowers', 39], ['Health overpowers', 37], ['Focus overpowers', 37], ['Meditations', 8]
+]);
+$('p-veh').innerHTML = figs([
+  ['RydeMe trips', 150], ["Vehicles resprayed at Pay 'n' Sprays", 59], ['Vehicles rented', 25],
+  ['Total vehicles registered', 22], ['Vehicles refueled', 18], ['Public transport taken', 2],
+  ['Destroyed vehicles repaired', 1], ['Vehicles recharged', 1], ['Taxis taken', 0]
+]);
+$('p-food').innerHTML = figs([
+  ['Armor equipped', 208], ['Food eaten', 178], ['Drinks consumed', 155], ['Zombix taken', 75],
+  ['Explosives thrown', 53], ['Adrenaline taken', 37], ['Cigarettes smoked', 11], ['Alcoholic drinks consumed', 10],
+  ['Cigars smoked', 6], ['Vapes used', 3], ['Weed smoked', 2]
+]);
+
+// ---- Money
+const earn = [['Task rewards', 737570], ['Marked bills fenced', 729970], ['Vehicles fenced', 625210],
+  ['BuckMe savings interest', 365300], ['Jewelry fenced', 234430], ['Narcotics fenced', 142030],
+  ['Found in world', 98378], ['Total robbery take', 68185], ['Animals sold to Bret', 7835],
+  ['Made from looting', 2610], ['Made from muggings', 505], ['Collectibles sold', 20]];
+const earnTotal = 3172002, other = earnTotal - earn.reduce((s, r) => s + r[1], 0);
+$('m-earn').innerHTML = bars(earn.map(([k, v], i) => ({k, v, t: usd(v), pc: share(v, earnTotal), hi: i < 2}))
+  .concat([{k: 'Not itemized in-game', v: other, t: usd(other), pc: share(other, earnTotal), dim: true}]));
+const cats = [['Vehicles', 469609], ['Weapons & equipment', 151682], ['Cosmetics', 96269], ['Retail', 62023], ['Services', 47616]];
+const spendTotal = cats.reduce((s, r) => s + r[1], 0);
+$('m-spend').innerHTML = bars(cats.map(([k, v], i) => ({k, v, t: usd(v), pc: share(v, spendTotal), hi: i === 0})));
+$('m-figs').innerHTML = figs([['BuckMe savings deposits', '$1,634,700'], ['Cash registers robbed', 57], ['Safes robbed', 39], ['Lockboxes robbed', 11], ['Vaults robbed', 6]]);
+const groups = [
+  ['Vehicles', [['Vehicle mods', 195091], ['Vehicle registration', 189800], ['Repair & maintenance', 53319], ['Garages', 41400], ['Vehicle recovery', 30834], ['Gas & recharges', 565]]],
+  ['Weapons & equipment', [['Weapons', 58837], ['Explosives', 30499], ['Weapon mods', 30193], ['Ammo', 22451], ['Body armor', 7475], ['Parachutes', 1800], ['Melee weapons', 427]]],
+  ['Cosmetics', [['Clothing', 93826], ['Piercings', 1132], ['Tattoos', 460], ['Hair & facial hair', 436], ['Makeup', 235], ['Nail services', 180], ['Grillz', 0]]],
+  ['Retail', [['Misc spending', 59931], ['Fast food', 1186], ['Food', 251], ['Alcohol', 216], ['Zombix', 210], ['Drinks', 132], ['Snacks', 97], ['Room service', 0]]],
+  ['Services', [['RydeMe trips', 36496], ['Activities', 8060], ['Public transport', 100], ['Road tolls', 30], ['Taxi rides', 0], ['Attraction tickets', 0], ['Tips paid', 0], ['Bar & waitstaff tips', 0], ['Hotel staff tips', 0]]]
+];
+$('m-items').innerHTML = groups.map(([g, list]) => `<div><h4>${esc(g)}</h4>${cash(list)}</div>`).join('');
+
+// ---- Crime & combat
+$('k-type').innerHTML = cnt([['Cars', 197], ['Motorcycles', 36], ['Watercraft', 21], ['Helicopters', 9], ['Cop vehicles', 7], ['Bicycles', 6], ['Planes', 6], ['ATVs', 4]], true);
+$('k-method').innerHTML = cnt([['Hotwired', 76], ['Keys cloned', 51], ['Cars jacked', 42], ['Stolen with Slim Jim', 24], ['Stolen by breaking in', 3]], true);
+$('k-pair').innerHTML = pair([['All weapon use', 503, 1162], ['Enemies', 350, 691], ['Cops', 60, 184], ['NOOSE agents', 53, 127], ['Military', 33, 78], ['Civilians', 43, 166]], 'killed', 'incapacitated');
+$('k-figs').innerHTML = figs([['Vehicles incapacitated', 148], ['Animals killed', 139], ['Weaponized vehicle kills', 61], ['Land vehicles destroyed', 59], ['Stealth takedowns', 43], ['Drive-by kills', 40], ['Hit & run kills', 33], ['Aircraft destroyed', 21], ['Watercraft destroyed', 18]]);
+
+// ---- Wanted & heat
+$('w-pair').innerHTML = pair([['1 star', 62, 0], ['2 stars', 113, 7], ['3 stars', 53, 7], ['4 stars', 27, 7], ['5 stars', 8, 0]], 'evaded', 'failures');
+$('w-how').innerHTML = cnt([['In a land vehicle', 161], ['On foot', 64], ['In a watercraft', 5], ['In an aircraft', 3]], true);
+$('w-figs').innerHTML = figs([['Crimes reported', 1131], ['Total wanted stars gained', 596], ['Wanted stars lost', 532], ['Escaped from cops', 112], ['Partner used as decoy', 39], ['K9 units evaded', 8], ['Longest wanted duration', '00:46:02'], ['Deaths while wanted', 11], ['Total arrests', 4]]);
+$('w-heat').innerHTML = figs([['Unknown suspect status regained', 314], ['Masks equipped', 239], ['Appearance recognition cleared', 213], ['Partner recognition cleared', 134], ['Clothing recognition cleared', 90], ['Heat areas cleared', 63], ['CCTV footage destroyed', 24], ['Vehicle recognition cleared', 14], ['Clean robberies committed', 4], ['Time spent in heat areas', '05:41:47']]);
+
+// ---- Deaths & losses
+$('d-cause').innerHTML = cnt([['Combat', 19], ['Explosion', 3], ['Fire', 2], ['Falling', 1], ['Traffic', 0], ['Drowning', 0]], true);
+$('d-figs').innerHTML = figs([['Total deaths', 26], ['Longest fall survived', '70 ft'], ['Shocked by cops', 2], ['Vehicles impounded', 19], ['Owned vehicles destroyed', 5]]);
+$('d-loss').innerHTML = cash([['Lost on death', 39114], ['Total pocket cash lost', 34916], ['Total BuckMe funds lost', 7014], ['Lost on arrest', 2816]], true);
+}
+</script>
+</body>
+</html>
